@@ -32,7 +32,7 @@ function ModuleCard({ module }) {
 
                     </Stack>
 
-                    <Typography variant="h6" component="h2">
+                    <Typography variant="h6" component="h3">
                         {module.name}
                     </Typography>
 

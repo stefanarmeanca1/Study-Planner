@@ -58,6 +58,7 @@ I chose this project because I enjoy working on projects that require good organ
 
 ### Current folder structure
 
+```
 src/
 ├── assets/
 ├── components/
@@ -66,7 +67,9 @@ src/
 │   ├── ModuleCard.jsx
 │   ├── ModuleForm.jsx
 │   ├── AssignmentCard.jsx
-│   └── AssignmentForm.jsx
+│   ├── AssignmentForm.jsx
+│   ├── RevisionSessionCard.jsx
+│   └── RevisionSessionForm.jsx
 ├── context/
 │   ├── PlannerContext.js
 │   └── PlannerProvider.jsx
@@ -87,6 +90,7 @@ src/
 ├── App.jsx
 ├── main.jsx
 └── theme.js
+```
 
 ### Routes
 
@@ -108,6 +112,8 @@ src/
 | AssignmentForm | Reusable controlled form for creating and editing assignments |
 | ModuleCard | Displays module information and available actions |
 | ModuleForm | Reusable controlled form for creating and editing modules |
+| RevisionSessionCard | Displays revision session information |
+| RevisionSessionForm | Controlled form for creating and editing revision sessions |
 
 ### Planned shared state
 
@@ -167,6 +173,7 @@ assignments, modules, revision sessions and settings.
 - Revision duration must be greater than zero.
 - Modules names and codes must not be empty.
 - Module codes must be unique.
+- Revision duration must be a positive integer representing minutes.
 
 ## 6. Data source
 
@@ -224,6 +231,10 @@ assignments, modules, revision sessions and settings.
  The initial approach was to display predefined sample data automatically. Now the sample data will be optional from the settings.
 
  I also decided to allow users to create, edit and delete their own academic modules instead of using predefined ones.
+
+During the implementation of revision sessions, an issue was
+identified with form submission. The issue was documented on
+GitHub and will be addressed in a later development stage.
 
  ## 12. Completion evidence
 
