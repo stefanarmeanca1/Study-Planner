@@ -1,21 +1,21 @@
 import PlannerContext  from './PlannerContext'
 import useLocalStorage from '../hooks/useLocalStorage'
 
-import initialModules from '../data/modules.json'
-import initialAssignments from '../data/assignments'
-import initialRevisionSessions from '../data/revisionSessions.json'
+// import initialModules from '../data/modules.json'
+// import initialAssignments from '../data/assignments'
+// import initialRevisionSessions from '../data/revisionSessions.json'
 
 function PlannerProvider({ children }) {
     const [modules, setModules] = useLocalStorage(
-        'study-planner-modules', initialModules
+        'study-planner-modules', []
     )
 
     const [assignments, setAssignments] = useLocalStorage(
-        'study-planner-assignments', initialAssignments
+        'study-planner-assignments', []
     )
 
     const [revisionSessions, setRevissionSessions] = useLocalStorage(
-        'study-planner-revission-sessions',initialRevisionSessions
+        'study-planner-revission-sessions', []
     )
 
     const value = {

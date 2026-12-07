@@ -17,7 +17,11 @@ I chose this project because I enjoy working on projects that require good organ
 
 ### Must-have features
 
- - Create, edit, complete and delete assignments
+ - Create, edit, complete and delete assignments.
+ - Create, edit and delete academic modules.
+ - Create, edit, complete and delete revision sessions.
+ - Load sample data optionally from the Settings page.
+ - Start with empty lists on the first application launch.
  - Filter work by module, priority, completion state, or deadline.
  - Provide dashboard, module, assignment, and settings routes
  - Show overdue, due-soon, and completed summaries.
@@ -40,8 +44,7 @@ I chose this project because I enjoy working on projects that require good organ
 1. The user opens the application and accesses the `Dashboard`.
 2. The user checks their academic progress, upcoming deadlines and 
    overdue assignments.
-3. The user navigates to the `Modules` page to view their academic
-   modules and organize revision sessions.
+3. The user navigates to the `Modules` page to create and manage      academic modules and organize revision sessions.
 4. The user navigates to the `Assignments` page.
 5. The user creates an assignment
 6. The user filters assignments based on their needs.
@@ -55,15 +58,25 @@ I chose this project because I enjoy working on projects that require good organ
 
 ### Current folder structure
 
-```
 src/
 ├── assets/
 ├── components/
 │   ├── Header.jsx
-│   └── Sidebar.jsx
+│   ├── Sidebar.jsx
+│   ├── ModuleCard.jsx
+│   ├── ModuleForm.jsx
+│   ├── AssignmentCard.jsx
+│   └── AssignmentForm.jsx
 ├── context/
+│   ├── PlannerContext.js
+│   └── PlannerProvider.jsx
 ├── data/
+│   ├── modules.json
+│   ├── assignments.json
+│   └── revisionSessions.json
 ├── hooks/
+│   ├── useLocalStorage.js
+│   └── usePlanner.js
 ├── pages/
 │   ├── Assignments.jsx
 │   ├── Dashboard.jsx
@@ -74,7 +87,6 @@ src/
 ├── App.jsx
 ├── main.jsx
 └── theme.js
-```
 
 ### Routes
 
@@ -92,6 +104,10 @@ src/
 |---|---|
 | Header | Displays the application title |
 | Sidebar | Provides navigation between pages |
+| AssignmentCard | Displays assignment information and available actions |
+| AssignmentForm | Reusable controlled form for creating and editing assignments |
+| ModuleCard | Displays module information and available actions |
+| ModuleForm | Reusable controlled form for creating and editing modules |
 
 ### Planned shared state
 
@@ -138,6 +154,8 @@ assignments, modules, revision sessions and settings.
 
 - Each module can have multiple assignments
 - Each module can have multiple revision sessions
+- A module cannot be deleted while it has associated assignments or
+  revision sessions.
 
 ### Validation rules
 
@@ -147,11 +165,14 @@ assignments, modules, revision sessions and settings.
 - Dates must be valid.
 - Priority must be low, medium or high.
 - Revision duration must be greater than zero.
+- Modules names and codes must not be empty.
+- Module codes must be unique.
 
 ## 6. Data source
 
-- JSO N files will provide the initial application data.
+- JSON files will provide optional sample data.
 - `localStorage` will save user changes.
+- User created data will be stored in `localStorage`
 - No external API or backend needed,
 - Empty lists and errors will display appropiate messages.
 - No loading state is needed, data is available locally.
@@ -176,4 +197,33 @@ assignments, modules, revision sessions and settings.
  - Typography
  - List
  - ListItemButton
+
+ ## 8. Accessibility plan
+
+ ## 9. Testing plan
+
+## 10. Task breakdown
+
+- Application setup and Material UI theme.
+- Application pages and routing.
+- Responsive layout and navigation.
+- Bundled JSON data.
+- Custom localStorage Hook.
+- Shared state using Context API.
+- Module creation and display.
+- Assignment creation and display.
+- Revision session creation and display.
+- Complete CRUD functionality.
+- Filtering, sorting and deadline management.
+- Dashboard statistics.
+- Settings and sample data management.
+- Testing and final documentation. 
+
+ ## 11. Changes during development
+
+ The initial approach was to display predefined sample data automatically. Now the sample data will be optional from the settings.
+
+ I also decided to allow users to create, edit and delete their own academic modules instead of using predefined ones.
+
+ ## 12. Completion evidence
 
