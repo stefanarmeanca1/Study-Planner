@@ -1,21 +1,25 @@
-import PlannerContext  from './PlannerContext'
+import PlannerContext from './PlannerContext'
 import useLocalStorage from '../hooks/useLocalStorage'
-
-// import initialModules from '../data/modules.json'
-// import initialAssignments from '../data/assignments'
-// import initialRevisionSessions from '../data/revisionSessions.json'
 
 function PlannerProvider({ children }) {
     const [modules, setModules] = useLocalStorage(
-        'study-planner-modules', []
+        'study-planner-modules',
+        []
     )
 
     const [assignments, setAssignments] = useLocalStorage(
-        'study-planner-assignments', []
+        'study-planner-assignments',
+        []
     )
 
-    const [revisionSessions, setRevissionSessions] = useLocalStorage(
-        'study-planner-revission-sessions', []
+    const [revisionSessions, setRevisionSessions] = useLocalStorage(
+        'study-planner-revision-sessions',
+        []
+    )
+
+    const [themeMode, setThemeMode] = useLocalStorage(
+        'study-planner-theme',
+        'light'
     )
 
     const value = {
@@ -24,10 +28,12 @@ function PlannerProvider({ children }) {
         assignments,
         setAssignments,
         revisionSessions,
-        setRevissionSessions
+        setRevisionSessions,
+        themeMode,
+        setThemeMode
     }
 
-    return(
+    return (
         <PlannerContext.Provider value={value}>
             {children}
         </PlannerContext.Provider>

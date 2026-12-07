@@ -31,6 +31,7 @@ I chose this project because I enjoy working on projects that require good organ
  ###  Optional features
 
  - Display individual module progress.
+ - Dark mode
  - Reset applicaton data to its initial state.
 
  ### Deliberately left out
@@ -70,7 +71,8 @@ src/
 │   ├── AssignmentForm.jsx
 │   ├── RevisionSessionCard.jsx
 │   ├── RevisionSessionForm.jsx
-|   └── StatCard.jsx
+|   ├── StatCard.jsx
+|   └── ThemeWrapper.jsx
 ├── context/
 │   ├── PlannerContext.js
 │   └── PlannerProvider.jsx
@@ -186,6 +188,8 @@ assignments, modules, revision sessions and settings.
 - No external API or backend needed,
 - Empty lists and errors will display appropiate messages.
 - No loading state is needed, data is available locally.
+- Sample data can be loaded manually from the Settings page.
+- Users can also reset all application data after confirmation.
 
 ## 7. Interface plan
 
@@ -238,6 +242,7 @@ assignments, modules, revision sessions and settings.
 During the implementation of revision sessions, an issue was
 identified with form submission. The issue was documented on
 GitHub and will be addressed in a later development stage.
+Update: The issue is no longer reproducible after subsequent updates to the application. Revision session creation, display and localStorage persistence have been tested successfully. The exact cause is unknown.
 
 Now, I want to display my progress in the dashboard, since now I can edit or delete assignments and modules
 
