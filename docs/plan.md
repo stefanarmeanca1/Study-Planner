@@ -69,7 +69,8 @@ src/
 │   ├── AssignmentCard.jsx
 │   ├── AssignmentForm.jsx
 │   ├── RevisionSessionCard.jsx
-│   └── RevisionSessionForm.jsx
+│   ├── RevisionSessionForm.jsx
+|   └── StatCard.jsx
 ├── context/
 │   ├── PlannerContext.js
 │   └── PlannerProvider.jsx
@@ -87,6 +88,7 @@ src/
 │   ├── NotFound.jsx
 │   └── Settings.jsx
 ├── utils/
+|   └── dateUtils.js
 ├── App.jsx
 ├── main.jsx
 └── theme.js
@@ -114,6 +116,7 @@ src/
 | ModuleForm | Reusable controlled form for creating and editing modules |
 | RevisionSessionCard | Displays revision session information |
 | RevisionSessionForm | Controlled form for creating and editing revision sessions |
+| StatCard | Displays reusable dashboard statistics |
 
 ### Planned shared state
 
@@ -235,6 +238,8 @@ assignments, modules, revision sessions and settings.
 During the implementation of revision sessions, an issue was
 identified with form submission. The issue was documented on
 GitHub and will be addressed in a later development stage.
+
+Now, I want to display my progress in the dashboard, since now I can edit or delete assignments and modules
 
  ## 12. Completion evidence
 

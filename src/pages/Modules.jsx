@@ -7,7 +7,12 @@ import {
     Alert,
     Button,
     Snackbar,
-    Divider
+    Divider,
+    Dialog,
+    DialogTitle,
+    DialogContent,
+    DialogContentText,
+    DialogActions
 } from '@mui/material'
 
 import AddIcon from '@mui/icons-material/Add'
@@ -22,36 +27,109 @@ function Modules() {
     const {
         modules,
         setModules,
+        assignments,
         revisionSessions,
         setRevisionSessions
     } = usePlanner()
 
     const [formOpen, setFormOpen] = useState(false)
     const [revisionFormOpen, setRevisionFormOpen] = useState(false)
+
+    const [editingModule, setEditingModule] = useState(null)
+    const [deletingModule, setDeletingModule] = useState(null)
+
     const [message, setMessage] = useState('')
+    const [severity, setSeverity] = useState('success')
+
+    function showMessage(text, type = 'success') {
+        setMessage(text)
+        setSeverity(type)
+    }
 
     function handleOpenForm() {
+        setEditingModule(null)
         setFormOpen(true)
     }
 
     function handleCloseForm() {
         setFormOpen(false)
+        setEditingModule(null)
+    }
+
+    function handleEdit(module) {
+        setEditingModule(module)
+        setFormOpen(true)
     }
 
     function handleSave(formData) {
-        const newModule = {
-            id: crypto.randomUUID(),
-            ...formData
+        if (editingModule) {
+            setModules(previous => previous.map(module =>
+                module.id === editingModule.id
+                    ? { ...module, ...formData }
+                    : module
+            ))
+
+            showMessage('Module updated successfully.')
+        } else {
+            const newModule = {
+                id: crypto.randomUUID(),
+                ...formData
+            }
+
+            setModules(previous => [
+                ...previous,
+                newModule
+            ])
+
+            showMessage('Module added successfully.')
         }
 
-        setModules(previous => [
-            ...previous,
-            newModule
-        ])
-
-        setMessage('Module added successfully.')
-
         handleCloseForm()
+    }
+
+    function hasAssociatedData(moduleId) {
+        return assignments.some(assignment =>
+            assignment.moduleId === moduleId
+        ) || revisionSessions.some(session =>
+            session.moduleId === moduleId
+        )
+    }
+
+    function handleDelete(module) {
+        if (hasAssociatedData(module.id)) {
+            showMessage(
+                'Cannot delete a module with associated assignments or revision sessions.',
+                'error'
+            )
+
+            return
+        }
+
+        setDeletingModule(module)
+    }
+
+    function handleConfirmDelete() {
+        if (!deletingModule) {
+            return
+        }
+
+        if (hasAssociatedData(deletingModule.id)) {
+            showMessage(
+                'Cannot delete a module with associated data.',
+                'error'
+            )
+
+            setDeletingModule(null)
+            return
+        }
+
+        setModules(previous => previous.filter(module =>
+            module.id !== deletingModule.id
+        ))
+
+        setDeletingModule(null)
+
+        showMessage('Module deleted successfully.')
     }
 
     function handleSaveRevisionSession(formData) {
@@ -66,13 +144,15 @@ function Modules() {
             newSession
         ])
 
-        setMessage('Revision session added successfully.')
+        showMessage('Revision session added successfully.')
 
         setRevisionFormOpen(false)
     }
 
     function getModuleName(moduleId) {
-        const module = modules.find(module => module.id === moduleId)
+        const module = modules.find(module =>
+            module.id === moduleId
+        )
 
         return module?.name ?? 'Unknown module'
     }
@@ -128,7 +208,11 @@ function Modules() {
                                 key={module.id}
                                 size={{ xs: 12, sm: 6 }}
                             >
-                                <ModuleCard module={module} />
+                                <ModuleCard
+                                    module={module}
+                                    onEdit={handleEdit}
+                                    onDelete={handleDelete}
+                                />
                             </Grid>
                         ))}
 
@@ -200,6 +284,7 @@ function Modules() {
 
             {formOpen && (
                 <ModuleForm
+                    module={editingModule}
                     modules={modules}
                     onSave={handleSave}
                     onClose={handleCloseForm}
@@ -214,13 +299,52 @@ function Modules() {
                 />
             )}
 
+            <Dialog
+                open={Boolean(deletingModule)}
+                onClose={() => setDeletingModule(null)}
+                aria-labelledby="delete-module-title"
+                aria-describedby="delete-module-description"
+            >
+
+                <DialogTitle id="delete-module-title">
+                    Delete module
+                </DialogTitle>
+
+                <DialogContent>
+
+                    <DialogContentText id="delete-module-description">
+                        Are you sure you want to delete{' '}
+                        {deletingModule?.name}?
+                        This action cannot be undone.
+                    </DialogContentText>
+
+                </DialogContent>
+
+                <DialogActions>
+
+                    <Button onClick={() => setDeletingModule(null)}>
+                        Cancel
+                    </Button>
+
+                    <Button
+                        color="error"
+                        variant="contained"
+                        onClick={handleConfirmDelete}
+                    >
+                        Delete
+                    </Button>
+
+                </DialogActions>
+
+            </Dialog>
+
             <Snackbar
                 open={Boolean(message)}
-                autoHideDuration={3000}
+                autoHideDuration={4000}
                 onClose={() => setMessage('')}
             >
                 <Alert
-                    severity="success"
+                    severity={severity}
                     variant="filled"
                     onClose={() => setMessage('')}
                 >

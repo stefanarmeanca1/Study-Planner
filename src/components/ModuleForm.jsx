@@ -10,11 +10,11 @@ import {
     Button
 } from '@mui/material'
 
-function ModuleForm({ modules, onSave, onClose }) {
+function ModuleForm({ module, modules, onSave, onClose }) {
     const [formData, setFormData] = useState({
-        name: '',
-        code: '',
-        description: ''
+        name: module?.name ?? '',
+        code: module?.code ?? '',
+        description: module?.description ?? ''
     })
 
     const [errors, setErrors] = useState({})
@@ -42,10 +42,9 @@ function ModuleForm({ modules, onSave, onClose }) {
 
         if (!formData.code.trim()) {
             newErrors.code = 'Module code is required.'
-        }
-
-        else if (modules.some(module =>
-            module.code.toUpperCase() ===
+        } else if (modules.some(item =>
+            item.id !== module?.id &&
+            item.code.toUpperCase() ===
             formData.code.trim().toUpperCase()
         )) {
             newErrors.code = 'Module code already exists.'
@@ -81,10 +80,11 @@ function ModuleForm({ modules, onSave, onClose }) {
             <form onSubmit={handleSubmit} noValidate>
 
                 <DialogTitle id="module-form-title">
-                    Add module
+                    {module ? 'Edit module' : 'Add module'}
                 </DialogTitle>
 
                 <DialogContent>
+
                     <Stack spacing={3} sx={{ pt: 1 }}>
 
                         <TextField
@@ -121,21 +121,23 @@ function ModuleForm({ modules, onSave, onClose }) {
                         />
 
                     </Stack>
+
                 </DialogContent>
 
                 <DialogActions>
 
-                    <Button onClick={onClose}>
+                    <Button type="button" onClick={onClose}>
                         Cancel
                     </Button>
 
                     <Button type="submit" variant="contained">
-                        Add module
+                        {module ? 'Save changes' : 'Add module'}
                     </Button>
 
                 </DialogActions>
 
             </form>
+
         </Dialog>
     )
 }
