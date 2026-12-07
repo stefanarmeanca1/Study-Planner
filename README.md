@@ -1,16 +1,104 @@
-# React + Vite
+# Study Planner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Purpose
 
-Currently, two official plugins are available:
+StudyPlanner was developed so that, us, the students can efficientisize our work through a simple and intuitive UI and data that is not lost when the page is closed.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Main features
 
-## React Compiler
+- Dashboard with academic statistics and assignment progress.
+- Create, view, edit and delete academic modules.
+- Create, view, edit and delete assignments.
+- Create, view, edit and delete revision sessions.
+- Mark assignments and revision sessions as completed.
+- Filter assignments by module, priority, status and deadline.
+- Sort assignments by title, deadline and priority.
+- Identify overdue assignments and upcoming deadlines.
+- Persistent data storage using localStorage.
+- Light and dark mode with persistent user preference.
+- Load sample data and reset application data.
+- Responsive layout for desktop and mobile devices.
+- Custom 404 page for invalid routes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies used
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- Vite
+- Material UI
+- React Router
+- Context API
+- Custom React Hooks
+- localStorage
+- ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Application routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Dashboard |
+| `/modules` | Academic modules and revision sessions |
+| `/assignments` | Assignment management |
+| `/settings` | Application settings |
+| `*` | Custom 404 page |
+
+## Setup instructions
+
+### Prerequisites
+
+- Node.js (Node.js can be downloaded from https://nodejs.org/.)
+- npm     (included with Node.js)
+
+To verify that the required tools are installed,
+run the following commands in a terminal:
+
+```bash
+node --version
+```
+
+```bash
+npm --version
+```
+
+### Installation
+
+1. Clone the repository.
+2. Open the project folder in a terminal.
+3. Install the required dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in the terminal.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run lint` | Checks the code using ESLint |
+| `npm run preview` | Previews the production build |
+
+## Data source
+
+The application uses locally bundled JSON files containing
+predefined sample data:
+
+- `src/data/modules.json`
+- `src/data/assignments.json`
+- `src/data/revisionSessions.json`
+
+The application starts with empty academic data.
+
+## Documentation
+
+The project plan, development decisions and completion
+evidence are available in [docs/plan.md](docs/plan.md).

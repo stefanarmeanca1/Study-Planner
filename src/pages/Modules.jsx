@@ -38,6 +38,9 @@ function Modules() {
     const [editingModule, setEditingModule] = useState(null)
     const [deletingModule, setDeletingModule] = useState(null)
 
+    const [editingSession, setEditingSession] = useState(null)
+    const [deletingSession, setDeletingSession] = useState(null)
+
     const [message, setMessage] = useState('')
     const [severity, setSeverity] = useState('success')
 
@@ -63,14 +66,19 @@ function Modules() {
 
     function handleSave(formData) {
         if (editingModule) {
-            setModules(previous => previous.map(module =>
-                module.id === editingModule.id
-                    ? { ...module, ...formData }
-                    : module
-            ))
+
+            setModules(previous =>
+                previous.map(module =>
+                    module.id === editingModule.id
+                        ? { ...module, ...formData }
+                        : module
+                )
+            )
 
             showMessage('Module updated successfully.')
+
         } else {
+
             const newModule = {
                 id: crypto.randomUUID(),
                 ...formData
@@ -123,30 +131,101 @@ function Modules() {
             return
         }
 
-        setModules(previous => previous.filter(module =>
-            module.id !== deletingModule.id
-        ))
+        setModules(previous =>
+            previous.filter(module =>
+                module.id !== deletingModule.id
+            )
+        )
 
         setDeletingModule(null)
 
         showMessage('Module deleted successfully.')
     }
 
+    function handleOpenRevisionForm() {
+        setEditingSession(null)
+        setRevisionFormOpen(true)
+    }
+
+    function handleCloseRevisionForm() {
+        setRevisionFormOpen(false)
+        setEditingSession(null)
+    }
+
+    function handleEditRevisionSession(session) {
+        setEditingSession(session)
+        setRevisionFormOpen(true)
+    }
+
     function handleSaveRevisionSession(formData) {
-        const newSession = {
-            id: crypto.randomUUID(),
-            ...formData,
-            completed: false
+        if (editingSession) {
+
+            setRevisionSessions(previous =>
+                previous.map(session =>
+                    session.id === editingSession.id
+                        ? { ...session, ...formData }
+                        : session
+                )
+            )
+
+            showMessage(
+                'Revision session updated successfully.'
+            )
+
+        } else {
+
+            const newSession = {
+                id: crypto.randomUUID(),
+                ...formData,
+                completed: false
+            }
+
+            setRevisionSessions(previous => [
+                ...previous,
+                newSession
+            ])
+
+            showMessage(
+                'Revision session added successfully.'
+            )
         }
 
-        setRevisionSessions(previous => [
-            ...previous,
-            newSession
-        ])
+        handleCloseRevisionForm()
+    }
 
-        showMessage('Revision session added successfully.')
+    function handleDeleteRevisionSession(session) {
+        setDeletingSession(session)
+    }
 
-        setRevisionFormOpen(false)
+    function handleConfirmDeleteRevisionSession() {
+        if (!deletingSession) {
+            return
+        }
+
+        setRevisionSessions(previous =>
+            previous.filter(session =>
+                session.id !== deletingSession.id
+            )
+        )
+
+        setDeletingSession(null)
+
+        showMessage(
+            'Revision session deleted successfully.'
+        )
+    }
+
+    function handleToggleRevisionComplete(sessionId) {
+        setRevisionSessions(previous =>
+            previous.map(session =>
+                session.id === sessionId
+                    ? {
+                        ...session,
+                        completed: !session.completed
+                    }
+                    : session
+            )
+        )
     }
 
     function getModuleName(moduleId) {
@@ -197,26 +276,34 @@ function Modules() {
                 </Stack>
 
                 {modules.length === 0 ? (
+
                     <Alert severity="info">
                         No modules available. Add a module to get started.
                     </Alert>
+
                 ) : (
+
                     <Grid container spacing={3}>
 
                         {modules.map(module => (
+
                             <Grid
                                 key={module.id}
                                 size={{ xs: 12, sm: 6 }}
                             >
+
                                 <ModuleCard
                                     module={module}
                                     onEdit={handleEdit}
                                     onDelete={handleDelete}
                                 />
+
                             </Grid>
+
                         ))}
 
                     </Grid>
+
                 )}
 
             </Stack>
@@ -244,7 +331,7 @@ function Modules() {
                     <Button
                         variant="contained"
                         startIcon={<AddIcon />}
-                        onClick={() => setRevisionFormOpen(true)}
+                        onClick={handleOpenRevisionForm}
                         disabled={modules.length === 0}
                     >
                         Add revision session
@@ -253,50 +340,72 @@ function Modules() {
                 </Stack>
 
                 {modules.length === 0 && (
+
                     <Alert severity="warning">
                         Create a module before adding a revision session.
                     </Alert>
+
                 )}
 
                 {revisionSessions.length === 0 ? (
+
                     <Alert severity="info">
                         No revision sessions available.
                     </Alert>
+
                 ) : (
+
                     <Grid container spacing={3}>
 
                         {revisionSessions.map(session => (
+
                             <Grid
                                 key={session.id}
                                 size={{ xs: 12, sm: 6 }}
                             >
+
                                 <RevisionSessionCard
                                     session={session}
-                                    moduleName={getModuleName(session.moduleId)}
+                                    moduleName={
+                                        getModuleName(session.moduleId)
+                                    }
+                                    onEdit={handleEditRevisionSession}
+                                    onDelete={handleDeleteRevisionSession}
+                                    onToggleComplete={
+                                        handleToggleRevisionComplete
+                                    }
                                 />
+
                             </Grid>
+
                         ))}
 
                     </Grid>
+
                 )}
 
             </Stack>
 
             {formOpen && (
+
                 <ModuleForm
                     module={editingModule}
                     modules={modules}
                     onSave={handleSave}
                     onClose={handleCloseForm}
                 />
+
             )}
 
             {revisionFormOpen && (
+
                 <RevisionSessionForm
+                    session={editingSession}
                     modules={modules}
                     onSave={handleSaveRevisionSession}
-                    onClose={() => setRevisionFormOpen(false)}
+                    onClose={handleCloseRevisionForm}
                 />
+
             )}
 
             <Dialog
@@ -322,7 +431,9 @@ function Modules() {
 
                 <DialogActions>
 
-                    <Button onClick={() => setDeletingModule(null)}>
+                    <Button
+                        onClick={() => setDeletingModule(null)}
+                    >
                         Cancel
                     </Button>
 
@@ -338,11 +449,53 @@ function Modules() {
 
             </Dialog>
 
+            <Dialog
+                open={Boolean(deletingSession)}
+                onClose={() => setDeletingSession(null)}
+                aria-labelledby="delete-session-title"
+                aria-describedby="delete-session-description"
+            >
+
+                <DialogTitle id="delete-session-title">
+                    Delete revision session
+                </DialogTitle>
+
+                <DialogContent>
+
+                    <DialogContentText id="delete-session-description">
+                        Are you sure you want to delete{' '}
+                        {deletingSession?.title}?
+                        This action cannot be undone.
+                    </DialogContentText>
+
+                </DialogContent>
+
+                <DialogActions>
+
+                    <Button
+                        onClick={() => setDeletingSession(null)}
+                    >
+                        Cancel
+                    </Button>
+
+                    <Button
+                        color="error"
+                        variant="contained"
+                        onClick={handleConfirmDeleteRevisionSession}
+                    >
+                        Delete
+                    </Button>
+
+                </DialogActions>
+
+            </Dialog>
+
             <Snackbar
                 open={Boolean(message)}
                 autoHideDuration={4000}
                 onClose={() => setMessage('')}
             >
+
                 <Alert
                     severity={severity}
                     variant="filled"
@@ -350,6 +503,7 @@ function Modules() {
                 >
                     {message}
                 </Alert>
+
             </Snackbar>
 
         </Stack>

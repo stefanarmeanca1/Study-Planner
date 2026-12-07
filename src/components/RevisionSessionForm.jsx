@@ -11,12 +11,17 @@ import {
     Button
 } from '@mui/material'
 
-function RevisionSessionForm({ modules, onSave, onClose }) {
+function RevisionSessionForm({
+    session,
+    modules,
+    onSave,
+    onClose
+}) {
     const [formData, setFormData] = useState({
-        title: '',
-        moduleId: '',
-        date: '',
-        duration: ''
+        title: session?.title ?? '',
+        moduleId: session?.moduleId ?? '',
+        date: session?.date ?? '',
+        duration: session?.duration ?? ''
     })
 
     const [errors, setErrors] = useState({})
@@ -42,18 +47,24 @@ function RevisionSessionForm({ modules, onSave, onClose }) {
             newErrors.title = 'Title is required.'
         }
 
-        if (!modules.some(module => module.id === formData.moduleId)) {
+        if (!modules.some(module =>
+            module.id === formData.moduleId
+        )) {
             newErrors.moduleId = 'Select a valid module.'
         }
 
-        if (!formData.date || Number.isNaN(Date.parse(formData.date))) {
+        if (
+            !formData.date ||
+            Number.isNaN(Date.parse(formData.date))
+        ) {
             newErrors.date = 'Select a valid date.'
         }
 
         const duration = Number(formData.duration)
 
         if (!Number.isInteger(duration) || duration <= 0) {
-            newErrors.duration = 'Enter a positive number of minutes.'
+            newErrors.duration =
+                'Enter a positive number of minutes.'
         }
 
         setErrors(newErrors)
@@ -64,14 +75,9 @@ function RevisionSessionForm({ modules, onSave, onClose }) {
     function handleSubmit(event) {
         event.preventDefault()
 
-        console.log('Form submitted:', formData)
-
         if (!validate()) {
-            console.log('Validation failed')
             return
         }
-
-        console.log('Saving revision session')
 
         onSave({
             ...formData,
@@ -88,10 +94,13 @@ function RevisionSessionForm({ modules, onSave, onClose }) {
             maxWidth="sm"
             aria-labelledby="revision-session-form-title"
         >
+
             <form onSubmit={handleSubmit} noValidate>
 
                 <DialogTitle id="revision-session-form-title">
-                    Add revision session
+                    {session
+                        ? 'Edit revision session'
+                        : 'Add revision session'}
                 </DialogTitle>
 
                 <DialogContent>
@@ -181,7 +190,9 @@ function RevisionSessionForm({ modules, onSave, onClose }) {
                         type="submit"
                         variant="contained"
                     >
-                        Add revision session
+                        {session
+                            ? 'Save changes'
+                            : 'Add revision session'}
                     </Button>
 
                 </DialogActions>

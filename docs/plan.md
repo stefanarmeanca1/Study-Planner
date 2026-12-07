@@ -69,6 +69,7 @@ src/
 │   ├── ModuleForm.jsx
 │   ├── AssignmentCard.jsx
 │   ├── AssignmentForm.jsx
+|   ├── AssignmentFilters.jsx
 │   ├── RevisionSessionCard.jsx
 │   ├── RevisionSessionForm.jsx
 |   ├── StatCard.jsx
@@ -90,6 +91,7 @@ src/
 │   ├── NotFound.jsx
 │   └── Settings.jsx
 ├── utils/
+|   ├── assignmentUtils.js
 |   └── dateUtils.js
 ├── App.jsx
 ├── main.jsx
@@ -247,4 +249,47 @@ Update: The issue is no longer reproducible after subsequent updates to the appl
 Now, I want to display my progress in the dashboard, since now I can edit or delete assignments and modules
 
  ## 12. Completion evidence
+
+ ## Dashboard
+
+ ![Dashboard](screenshots/Dashboard/01-Dashboard.png)
+ ![Dashboard](screenshots/Dashboard/02-Dashboard.png)
+ ![Dashboard](screenshots/Dashboard/03-Dashboard.png)
+ ![Dashboard](screenshots/Dashboard/Dashboard-Mobile.png)
+
+ ## Modules
+
+ ![Modules](screenshots/Modules/01-Modules.png)
+ ![Modules](screenshots/Modules/02-Modules.png)
+ ![Modules](screenshots/Modules/03-Modules.png)
+ ![Modules](screenshots/Modules/Modules-Mobile.png)
+
+ ## Assignment
+
+ ![Assignments](screenshots/Assignment/01-Assignments.png)
+ ![Assignments](screenshots/Assignment/02-Assignments.png)
+ ![Assignments](screenshots/Assignment/Assignments-Mobile.png)
+ ![Assignments](screenshots/Assignment/Filter-Assignment.png)
+ ![Assignments](screenshots/Assignment/Mobile-Assignment-Add.png)
+
+ ## Settings
+
+ ![Settings](screenshots/Settings/01-Settings.png)
+ ![Settings](screenshots/Settings/02-Settings.png)
+ ![Settings](screenshots/Settings/03-Settings.png)
+ ![Settings](screenshots/Settings/04-Settings.png)
+ ![Settings](screenshots/Settings/05-Settings.png)
+ ![Settings](screenshots/Settings/Mobile-Settings.png)
+
+ ## Mobile Menu
+ ![Mobile](screenshots/Mobile-Pages.png)
+
+
+
+
+
+
+
+
+
 
