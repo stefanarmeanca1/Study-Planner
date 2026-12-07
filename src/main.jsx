@@ -11,6 +11,7 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 
 import App   from './App.jsx'
+import PlannerProvider from './context/PlannerProvider'
 import theme from './theme.js'
 
 createRoot(document.getElementById('root')).render(
@@ -18,7 +19,9 @@ createRoot(document.getElementById('root')).render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BrowserRouter>
-        <App />
+        <PlannerProvider>
+          <App />
+        </PlannerProvider>
       </BrowserRouter>
     </ThemeProvider>
   </StrictMode>,

@@ -47,6 +47,8 @@ function Sidebar({ onNavigate }) {
             component="nav"
             aria-label="Main navigation"
             sx={{
+                height: '100%',
+                boxSizing: 'border-box',
                 width: 240,
                 flexShrink: 0,
                 backgroundColor: 'background.paper',

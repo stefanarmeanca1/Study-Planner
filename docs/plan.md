@@ -97,11 +97,64 @@ src/
 
 React Context will be used to share application data between pages.
 
-A custom `useLocalStorage` Hook will be implemented to persist application data.
+A custom `useLocalStorage` Hook will be implemented to persist application data. It will a generic one so that it can be reused for
+assignments, modules, revision sessions and settings.
 
 ## 5. Data model
 
+### Module
+
+| Field | Type |
+|---|---|
+| id | string |
+| name | string |
+| code | string |
+| description | string |
+
+### Assignment
+
+| Field | Type |
+|---|---|
+| id | string |
+| moduleId | string |
+| title | string |
+| description | string |
+| dueDate | string |
+| priority | string |
+| completed | boolean |
+
+### Revision session
+
+| Field | Type |
+|---|---|
+| id | string |
+| moduleId | string |
+| title | string |
+| date | string |
+| duration | number |
+| completed | boolean |
+
+### Relationships
+
+- Each module can have multiple assignments
+- Each module can have multiple revision sessions
+
+### Validation rules
+
+- IDs must be unique.
+- Titles must not be empty.
+- Selected modules must exist.
+- Dates must be valid.
+- Priority must be low, medium or high.
+- Revision duration must be greater than zero.
+
 ## 6. Data source
+
+- JSO N files will provide the initial application data.
+- `localStorage` will save user changes.
+- No external API or backend needed,
+- Empty lists and errors will display appropiate messages.
+- No loading state is needed, data is available locally.
 
 ## 7. Interface plan
 

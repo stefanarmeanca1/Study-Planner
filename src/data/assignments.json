@@ -1,0 +1,56 @@
+[
+    {
+        "id": "assignment-1",
+        "moduleId": "module-1",
+        "title": "React Project",
+        "description": "Develop a responsive React application.",
+        "dueDate": "2026-12-20",
+        "priority": "high",
+        "completed": false
+    },
+    {
+        "id": "assignment-2",
+        "moduleId": "module-2",
+        "title": "Database Design",
+        "description": "Create a relational database schema.",
+        "dueDate": "2026-12-09",
+        "priority": "high",
+        "completed": false
+    },
+    {
+        "id": "assignment-3",
+        "moduleId": "module-3",
+        "title": "Software Requirements",
+        "description": "Write a software requirements document.",
+        "dueDate": "2026-12-15",
+        "priority": "medium",
+        "completed": false
+    },
+    {
+        "id": "assignment-4",
+        "moduleId": "module-4",
+        "title": "Network Topology",
+        "description": "Design a computer network topology.",
+        "dueDate": "2026-12-04",
+        "priority": "medium",
+        "completed": false
+    },
+    {
+        "id": "assignment-5",
+        "moduleId": "module-1",
+        "title": "JavaScript Exercises",
+        "description": "Complete the JavaScript exercises.",
+        "dueDate": "2026-12-03",
+        "priority": "low",
+        "completed": true
+    },
+    {
+        "id": "assignment-6",
+        "moduleId": "module-2",
+        "title": "SQL Queries",
+        "description": "Practice SQL queries and joins.",
+        "dueDate": "2026-12-05",
+        "priority": "low",
+        "completed": true
+    }
+]

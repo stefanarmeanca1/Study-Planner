@@ -1,0 +1,26 @@
+[
+    {
+        "id": "module-1",
+        "name": "Web Development",
+        "code": "WEB",
+        "description": "React and modern web development."
+    },
+    {
+        "id": "module-2",
+        "name": "Database Systems",
+        "code": "DB",
+        "description": "Database design and SQL."
+    },
+    {
+        "id": "module-3",
+        "name": "Software Engineering",
+        "code": "SE",
+        "description": "Software design and development principles."
+    },
+    {
+        "id": "module-4",
+        "name": "Computer Networks",
+        "code": "CN",
+        "description": "Networking concepts and protocols."
+    }
+]

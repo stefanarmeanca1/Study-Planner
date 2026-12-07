@@ -13,13 +13,13 @@ const theme = createTheme({
         },
 
         background: {
-            default: 'whitesmoke',
-            paper: 'white',
+            default: '#F5F5F5',
+            paper:   '#FFFFFF',
         },
 
         text: {
-            primary: 'darkslategray',
-            secondary: 'slategray',
+            primary: '#2F4F4F',
+            secondary: '#708090',
         },
     },
 

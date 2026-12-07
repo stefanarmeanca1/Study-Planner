@@ -1,0 +1,26 @@
+[
+    {
+        "id": "session-1",
+        "moduleId": "module-1",
+        "title": "React Hooks Revision",
+        "date": "2026-12-10",
+        "duration": 60,
+        "completed": false
+    },
+    {
+        "id": "session-2",
+        "moduleId": "module-2",
+        "title": "SQL Revision",
+        "date": "2026-12-08",
+        "duration": 45,
+        "completed": false
+    },
+    {
+        "id": "session-3",
+        "moduleId": "module-3",
+        "title": "Software Design Principles",
+        "date": "2026-12-05",
+        "duration": 30,
+        "completed": true
+    }
+]
