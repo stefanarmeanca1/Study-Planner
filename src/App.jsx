@@ -1,8 +1,9 @@
-import { Box, Container }             from '@mui/material'
-import { Routes, Route }         from 'react-router'
+import { useState } from 'react'
+import { Box, Container, Drawer } from '@mui/material'
+import { Routes, Route } from 'react-router'
 
 import Header   from './components/Header.jsx'
-import Sidebar from './components/Sidebar.jsx'
+import Sidebar  from './components/Sidebar.jsx'
 
 import Dashboard   from './pages/Dashboard.jsx'
 import Modules     from './pages/Modules.jsx'
@@ -11,6 +12,16 @@ import Settings    from './pages/Settings.jsx'
 import NotFound    from './pages/NotFound.jsx'
 
 function App() {
+    const [menuOpen, setMenuOpen] = useState(false)
+
+    function handleOpenMenu() {
+        setMenuOpen(true)
+    }
+
+    function handleCloseMenu() {
+        setMenuOpen(false)
+    }
+
     return (
         <Box
             sx={{
@@ -20,11 +31,27 @@ function App() {
             }}
         >
 
-            <Header />
+            <Header onMenuClick={handleOpenMenu} />
 
             <Box sx={{ display: 'flex', flexGrow: 1 }}>
 
-                <Sidebar />
+                <Box
+                    sx={{
+                        display: { xs: 'none', md: 'block'},
+                        flexShrink: 0
+                    }}>
+                        <Sidebar />
+                </Box>
+
+                <Drawer
+                anchor="left"
+                open={menuOpen}
+                onClose={handleCloseMenu}
+                sx={{
+                    display: { xs: 'block', md: 'none' }
+                }}>
+                    <Sidebar onNavigate={handleCloseMenu} />
+                </Drawer>
 
                 <Box
                     component="main"
@@ -34,7 +61,7 @@ function App() {
                     }}
                 >
 
-                    <Container maxWidth="lg" sx={{ py: 4 }}>
+                    <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
 
                         <Routes>
 

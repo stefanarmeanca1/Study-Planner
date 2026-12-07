@@ -93,3 +93,34 @@ src/
 | Header | Displays the application title |
 | Sidebar | Provides navigation between pages |
 
+### Planned shared state
+
+React Context will be used to share application data between pages.
+
+A custom `useLocalStorage` Hook will be implemented to persist application data.
+
+## 5. Data model
+
+## 6. Data source
+
+## 7. Interface plan
+
+### Responsive layout
+
+- Permanent sidebar on larger screens.
+- Hamburger menu on smaller screens.
+- Material UI Drawer for mobile navigation.
+- Responsive content, cards and forms.
+
+### Material UI components
+
+ - AppBar
+ - Toolbar
+ - Drawer
+ - IconButton
+ - Box
+ - Container
+ - Typography
+ - List
+ - ListItemButton
+

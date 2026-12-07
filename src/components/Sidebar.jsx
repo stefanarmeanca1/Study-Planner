@@ -38,7 +38,7 @@ const navigation = [
     }
 ]
 
-function Sidebar() {
+function Sidebar({ onNavigate }) {
 
     const location = useLocation()
 
@@ -72,6 +72,7 @@ function Sidebar() {
                         key={item.path}
                         component={Link}
                         to={item.path}
+                        onClick={onNavigate}
                         selected={location.pathname === item.path}
                         aria-current={
                             location.pathname === item.path
